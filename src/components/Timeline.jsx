@@ -101,26 +101,12 @@ export default function Timeline() {
           scrollTrigger: {
             trigger: '.timeline-container',
             start: 'top 85%',
-            endTrigger: '.timeline-item:last-of-type',
-            end: 'bottom 50%',
+            end: 'bottom 15%',
             scrub: 0.3,
             transformOrigin: 'top center',
           },
         }
       )
-
-      // Measure the last 2024 marker and end the central line exactly there
-      const timelineContainer = document.querySelector('.timeline-container')
-      const lastTimelineItem = document.querySelector('.timeline-item:last-child')
-      const lastYearMarker = lastTimelineItem?.querySelector('.year-badge')
-      const timelineLine = document.querySelector('.timeline-central-line')
-
-      if (timelineContainer && lastYearMarker && timelineLine) {
-        const containerTop = timelineContainer.getBoundingClientRect().top
-        const markerTop = lastYearMarker.getBoundingClientRect().top
-        const markerCenter = markerTop - containerTop + (lastYearMarker.offsetHeight / 2)
-        timelineLine.style.height = `${Math.max(0, markerCenter)}px`
-      }
 
       // Timeline items - staggered entrance with scrub
       gsap.utils.toArray('.timeline-item').forEach((item, index) => {
@@ -240,7 +226,7 @@ export default function Timeline() {
         {/* Timeline */}
         <div className="timeline-container relative">
           {/* Central line */}
-          <div className="timeline-central-line absolute left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-postal-burgundy via-antique-gold to-postal-burgundy origin-top" />
+          <div className="timeline-central-line absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-postal-burgundy via-antique-gold to-postal-burgundy origin-top" />
 
           <div className="relative space-y-10 lg:space-y-12">
             {timelineData.map((item, index) => {
