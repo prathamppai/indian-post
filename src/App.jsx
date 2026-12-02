@@ -17,7 +17,6 @@ import RuralPostal from './components/RuralPostal'
 import PinCode from './components/PinCode'
 import ModernIndiaPost from './components/ModernIndiaPost'
 import Timeline from './components/Timeline'
-import Footer from './components/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -40,7 +39,7 @@ function App() {
     lenis.on('scroll', ScrollTrigger.update)
 
     const raf = (time) => {
-      lenis.raf(time * 1000)
+      lenis.raf(time)
       tickerRef.current = requestAnimationFrame(raf)
     }
     tickerRef.current = requestAnimationFrame(raf)
@@ -78,7 +77,6 @@ function App() {
         <ModernIndiaPost />
         <Timeline />
       </main>
-      <Footer />
     </div>
   )
 }

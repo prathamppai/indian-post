@@ -2,6 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Stamp, Feather, MapPin, Train, Plane, Building2, Globe, Zap } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -89,6 +90,8 @@ const eras = [
 ]
 
 export default function HistoricalEras() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.eras-heading .reveal-line', {
@@ -127,13 +130,13 @@ export default function HistoricalEras() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#timeline'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="timeline" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="timeline" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <div className="eras-heading text-center mb-16 lg:mb-20">

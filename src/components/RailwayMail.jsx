@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Train, Mail, MapPin, Clock, ArrowRight, RotateCcw, Package } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function RailwayMail() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.railway-heading .reveal-line', {
@@ -35,7 +38,7 @@ export default function RailwayMail() {
         yPercent: 15,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#railway',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -77,7 +80,7 @@ export default function RailwayMail() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#railway'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -131,7 +134,7 @@ export default function RailwayMail() {
   ]
 
   return (
-    <section id="railway" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="railway" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 border-2 border-ink-charcoal/20 rounded-full" />
         <div className="absolute bottom-20 right-10 w-48 h-48 border border-postal-burgundy/30 rotate-12" />

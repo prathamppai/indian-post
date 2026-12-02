@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronDown, Stamp, Feather, MapPin } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
@@ -84,7 +87,7 @@ export default function Hero() {
         yPercent: 30,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#home',
+          trigger: sectionRef.current,
           start: 'top top',
           end: 'bottom top',
           scrub: 1,
@@ -96,7 +99,7 @@ export default function Hero() {
         opacity: 0,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#home',
+          trigger: sectionRef.current,
           start: 'top top',
           end: 'bottom top',
           scrub: 1,
@@ -111,20 +114,20 @@ export default function Hero() {
           scale: 1.1,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#home',
+            trigger: sectionRef.current,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 2,
           },
         }
       )
-    }, document.querySelector('#home'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden paper-texture">
+    <section ref={sectionRef} id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden paper-texture">
       <div className="absolute inset-0 bg-gradient-to-b from-parchment via-parchment to-antique-gold/10" />
 
       {/* Background decorative elements */}
@@ -135,7 +138,7 @@ export default function Hero() {
       </div>
 
       {/* Hero Image */}
-      <div className="relative z-10 w-full h-full hero-image">
+      <div className="absolute inset-0 z-10 hero-image">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="/IndianPostOffice.jpg.webp"
@@ -148,52 +151,57 @@ export default function Hero() {
         </div>
 
         {/* Vignette overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(41,37,31,0.8)_100%)]" pointerEvents="none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(41,37,31,0.8)_100%)]" style={{ pointerEvents: 'none' }} />
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-20 hero-content px-6 max-w-7xl mx-auto w-full">
-        <div className="text-center">
+      <div className="absolute inset-0 z-20 flex items-center justify-center px-6 hero-content">
+        <div className="w-full max-w-7xl mx-auto text-center">
           {/* Badge */}
-          <div className="hero-badge inline-flex items-center gap-3 px-6 py-3 mb-8 bg-ink-charcoal/80 backdrop-blur-sm border border-antique-gold/30 rounded-full">
-            <div className="w-2 h-2 bg-antique-gold rounded-full animate-pulse" />
-            <span className="archival-label font-cormorant text-sm tracking-wider text-antique-gold">
+          <div className="hero-badge inline-flex items-center gap-3 px-6 py-3 mb-8 bg-parchment/75 backdrop-blur-sm border border-postal-burgundy/40 rounded-full">
+            <div className="w-2 h-2 bg-postal-burgundy rounded-full animate-pulse" />
+            <span className="archival-label font-cormorant text-sm tracking-wider text-postal-burgundy">
               Digital Archive · Historical Exhibition
             </span>
-            <div className="w-2 h-2 bg-antique-gold rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
+            <div className="w-2 h-2 bg-postal-burgundy rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
           </div>
 
           {/* Title */}
-          <h1 className="hero-title font-cormorant text-5xl md:text-7xl lg:text-8xl font-light text-parchment leading-tight mb-6">
+          <h1 className="hero-title font-cormorant text-5xl md:text-7xl lg:text-8xl font-light text-[#762D2B] leading-tight mb-6">
             <span className="reveal-line block">INDIA POST</span>
             <span className="reveal-line block">HISTORY</span>
           </h1>
 
+          {/* Student credit */}
+          <p className="hero-credit mb-8 font-ibm-mono text-sm md:text-base tracking-[0.25em] uppercase text-postal-burgundy text-center">
+            Pratham Pai <span className="text-postal-burgundy">IX A</span>
+          </p>
+
           {/* Subtitle */}
-          <p className="hero-subtitle font-inter text-lg md:text-xl lg:text-2xl text-antique-gold/90 font-light leading-relaxed mb-8 max-w-3xl mx-auto">
+          <p className="hero-subtitle font-inter text-lg md:text-xl lg:text-2xl text-postal-burgundy font-light leading-relaxed mb-8 max-w-3xl mx-auto">
             <span className="reveal-line block">A JOURNEY THROUGH TIME.</span>
           </p>
 
           {/* Description */}
-          <div className="hero-description max-w-2xl mx-auto mb-12 px-4">
-            <p className="font-inter text-base md:text-lg text-parchment/90 leading-relaxed">
+          <div className="hero-description max-w-2xl mx-auto md:translate-x-[-1.5rem] mb-12 px-4 text-left">
+            <p className="font-inter text-base md:text-lg text-postal-burgundy leading-relaxed">
               From ancient messengers to modern networks, discover the remarkable story of how India connected its people through the power of post.
             </p>
           </div>
 
           {/* Meta information */}
           <div className="hero-meta flex flex-wrap items-center justify-center gap-6 md:gap-10 text-sm">
-            <div className="flex items-center gap-2 text-antique-gold/70">
+            <div className="flex items-center gap-2 text-postal-burgundy/80">
               <Feather className="w-4 h-4" aria-hidden="true" />
               <span className="font-ibm-mono">Est. 1766</span>
             </div>
-            <div className="w-px h-6 bg-antique-gold/30" />
-            <div className="flex items-center gap-2 text-antique-gold/70">
+            <div className="w-px h-6 bg-postal-burgundy/30" />
+            <div className="flex items-center gap-2 text-postal-burgundy/80">
               <MapPin className="w-4 h-4" aria-hidden="true" />
               <span className="font-ibm-mono">1.5L+ Post Offices</span>
             </div>
-            <div className="w-px h-6 bg-antique-gold/30" />
-            <div className="flex items-center gap-2 text-antique-gold/70">
+            <div className="w-px h-6 bg-postal-burgundy/30" />
+            <div className="flex items-center gap-2 text-postal-burgundy/80">
               <Stamp className="w-4 h-4" aria-hidden="true" />
               <span className="font-ibm-mono">World's Largest Network</span>
             </div>
@@ -202,11 +210,11 @@ export default function Hero() {
           {/* Decorative stamp */}
           <div className="hero-stamp-decoration mt-12 relative inline-block">
             <div className="relative w-24 h-24">
-              <div className="absolute inset-0 border-2 border-antique-gold/40 rounded-full" />
-              <div className="absolute inset-4 border border-antique-gold/20 rounded-full" />
+              <div className="absolute inset-0 border-2 border-postal-burgundy/50 rounded-full" />
+              <div className="absolute inset-4 border border-postal-burgundy/30 rounded-full" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                <span className="font-cormorant text-2xl font-semibold text-antique-gold/60">1854</span>
-                <span className="font-ibm-mono text-xs text-antique-gold/40 tracking-widest">FIRST STAMP</span>
+                <span className="font-cormorant text-2xl font-semibold text-postal-burgundy/80">1854</span>
+                <span className="font-ibm-mono text-xs text-postal-burgundy/70 tracking-widest">FIRST STAMP</span>
               </div>
             </div>
           </div>

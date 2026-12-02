@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X, Stamp } from 'lucide-react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
@@ -17,6 +17,7 @@ const navItems = [
 ]
 
 export default function Navigation() {
+  const navRef = useRef(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
@@ -54,7 +55,7 @@ export default function Navigation() {
         ease: 'back.out(1.7)',
         delay: 0.3,
       })
-    }, document.querySelector('nav'))
+    }, navRef)
 
     return () => ctx.revert()
   }, [])

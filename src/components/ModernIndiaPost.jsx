@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Zap, Smartphone, Building2, Truck, CreditCard, Globe, ArrowRight, Award, Users } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function ModernIndiaPost() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.modern-heading .reveal-line', {
@@ -35,7 +38,7 @@ export default function ModernIndiaPost() {
         yPercent: 15,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#modern',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -77,7 +80,7 @@ export default function ModernIndiaPost() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#modern'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -149,7 +152,7 @@ export default function ModernIndiaPost() {
   ]
 
   return (
-    <section id="modern" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="modern" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 border-2 border-postal-burgundy/20 rounded-full" />
         <div className="absolute bottom-20 left-10 w-48 h-48 border border-antique-gold/30 rotate-12" />

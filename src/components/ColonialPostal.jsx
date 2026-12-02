@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Building2, Stamp, Scroll, Map, Clock, ArrowRight } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function ColonialPostal() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.colonial-heading .reveal-line', {
@@ -47,7 +50,7 @@ export default function ColonialPostal() {
         yPercent: 15,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#colonial',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -65,7 +68,7 @@ export default function ColonialPostal() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#colonial'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -90,7 +93,7 @@ export default function ColonialPostal() {
   ]
 
   return (
-    <section id="colonial" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="colonial" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 border-2 border-ink-charcoal/20 rounded-full" />
         <div className="absolute bottom-20 left-10 w-48 h-48 border border-postal-burgundy/30 rotate-12" />
@@ -118,13 +121,12 @@ export default function ColonialPostal() {
             <div className="sticky top-32">
               <div className="colonial-timeline space-y-8">
                 {timelineEvents.map((event, index) => (
-                  <article key={event.year} className="timeline-item relative group">
-                    <div className="absolute left-0 top-4 w-20 text-right pr-4">
-                      <span className="font-cormorant text-2xl font-semibold text-postal-burgundy">{event.year}</span>
+                  <article key={event.year} className="timeline-item relative group grid grid-cols-[72px_minmax(0,1fr)] gap-4">
+                    <div className="pt-1 text-right">
+                      <span className="font-cormorant text-2xl font-semibold text-postal-burgundy whitespace-nowrap">{event.year}</span>
                     </div>
-                    <div className="ml-24 pl-6 pb-8 relative">
-                      <div className="absolute left-0 top-4 w-[1px] h-full bg-gradient-to-b from-postal-burgundy/50 to-transparent" />
-                      <div className="absolute left-0 top-4 w-3 h-3 bg-postal-burgundy rounded-full border-4 border-parchment group-hover:scale-125 transition-transform" />
+                    <div className="pb-8 pl-5 relative border-l border-postal-burgundy/40">
+                      <div className="absolute -left-[7px] top-2 w-3 h-3 bg-postal-burgundy rounded-full border-4 border-parchment group-hover:scale-125 transition-transform" />
                       <h3 className="font-cormorant text-lg font-medium text-ink-charcoal mb-1 group-hover:text-postal-burgundy transition-colors">{event.title}</h3>
                       <p className="font-inter text-sm text-ink-charcoal/60 leading-relaxed">{event.description}</p>
                     </div>

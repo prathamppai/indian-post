@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Plane, Globe, Mail, MapPin, Clock, ArrowRight, Ship, Anchor } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function InternationalAirmail() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.international-heading .reveal-line', {
@@ -47,7 +50,7 @@ export default function InternationalAirmail() {
         yPercent: 15,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#international',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -65,7 +68,7 @@ export default function InternationalAirmail() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#international'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -145,7 +148,7 @@ export default function InternationalAirmail() {
   ]
 
   return (
-    <section id="international" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="international" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 border-2 border-antique-gold/20 rounded-full" />
         <div className="absolute bottom-20 left-10 w-48 h-48 border border-postal-burgundy/30 rotate-12" />

@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Feather, Stamp, MapPin, Clock } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Introduction() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.intro-heading .reveal-word', {
@@ -59,19 +62,19 @@ export default function Introduction() {
         yPercent: 15,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#origins',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
         },
       })
-    }, document.querySelector('#origins'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="origins" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="origins" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Text Column */}

@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Hash, MapPin, Search, Target, ArrowRight, Layers, Zap } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function PinCode() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.pin-heading .reveal-line', {
@@ -67,7 +70,7 @@ export default function PinCode() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#pin-code'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -109,7 +112,7 @@ export default function PinCode() {
   ]
 
   return (
-    <section id="pin-code" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="pin-code" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 border-2 border-antique-gold/20 rounded-full" />
         <div className="absolute bottom-20 right-10 w-48 h-48 border border-postal-burgundy/30 rotate-12" />

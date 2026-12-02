@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -108,6 +108,7 @@ const stamps = [
 const categories = ['All', 'Pre-All-India', 'Independence', 'Airmail', 'Princely States', 'International', 'Modern', 'Railway']
 
 export default function StampGallery() {
+  const sectionRef = useRef(null)
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedStamp, setSelectedStamp] = useState(null)
   const [viewMode, setViewMode] = useState('grid')
@@ -153,7 +154,7 @@ export default function StampGallery() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#stamps'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [selectedCategory])
@@ -230,7 +231,7 @@ export default function StampGallery() {
   }
 
   return (
-    <section id="stamps" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="stamps" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 border-2 border-antique-gold/20 rounded-full" />
         <div className="absolute bottom-20 left-10 w-48 h-48 border border-postal-burgundy/30 rotate-12" />
@@ -295,11 +296,11 @@ export default function StampGallery() {
 
         {/* Stamps Grid - Centered container */}
         <div className="max-w-6xl mx-auto">
-          <div className={`stamps-grid gap-6 justify-center ${viewMode === 'list' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`} style={{ maxWidth: '100%' }}>
+          <div className={`grid stamps-grid gap-6 justify-center ${viewMode === 'list' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`} style={{ maxWidth: '100%' }}>
             {filteredStamps.map((stamp) => (
               <article
                 key={stamp.id}
-                className="stamp-card group relative bg-parchment border border-antique-gold/20 overflow-hidden cursor-pointer max-w-[280px] mx-auto"
+                className="stamp-card group relative bg-parchment border border-antique-gold/20 overflow-hidden cursor-pointer"
                 onClick={() => openModal(stamp)}
               >
                 <div className="relative aspect-[3/4] overflow-hidden">

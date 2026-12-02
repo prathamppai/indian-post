@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Feather, Scroll, MapPin, Users, Sun, Moon, ArrowRight } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function AncientDak() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.ancient-heading .reveal-line', {
@@ -47,7 +50,7 @@ export default function AncientDak() {
         yPercent: 20,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#ancient-dak',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -65,7 +68,7 @@ export default function AncientDak() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#ancient-dak'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -102,7 +105,7 @@ export default function AncientDak() {
   ]
 
   return (
-    <section id="ancient-dak" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="ancient-dak" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 border-2 border-postal-burgundy/20 rounded-full" />
         <div className="absolute bottom-20 right-10 w-48 h-48 border border-antique-gold/30 rotate-12" />

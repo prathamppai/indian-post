@@ -2,10 +2,13 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MapPin, Mail, Users, Home, Heart, ArrowRight, Package, Truck } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function RuralPostal() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       gsap.from('.rural-heading .reveal-line', {
@@ -35,7 +38,7 @@ export default function RuralPostal() {
         yPercent: 15,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#rural',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -76,7 +79,7 @@ export default function RuralPostal() {
           start: 'top 85%',
         },
       })
-    }, document.querySelector('#rural'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -98,7 +101,7 @@ export default function RuralPostal() {
   ]
 
   return (
-    <section id="rural" className="relative py-24 md:py-32 lg:py-40 paper-texture">
+    <section ref={sectionRef} id="rural" className="relative py-24 md:py-32 lg:py-40 paper-texture">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 border-2 border-antique-gold/20 rounded-full" />
         <div className="absolute bottom-20 left-10 w-48 h-48 border border-postal-burgundy/30 rotate-12" />

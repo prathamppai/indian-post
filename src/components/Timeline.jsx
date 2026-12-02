@@ -2,6 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Stamp, Feather, Building2, Train, Plane, Flag, MapPin, Hash, Zap, Award, Globe, Users } from 'lucide-react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -74,6 +75,8 @@ const eraIcons = {
 }
 
 export default function Timeline() {
+  const sectionRef = useRef(null)
+
   useGSAP(() => {
     const ctx = gsap.context(() => {
       // Section header animation
@@ -98,12 +101,26 @@ export default function Timeline() {
           scrollTrigger: {
             trigger: '.timeline-container',
             start: 'top 85%',
-            end: 'bottom 15%',
+            endTrigger: '.timeline-item:last-of-type',
+            end: 'bottom 50%',
             scrub: 0.3,
             transformOrigin: 'top center',
           },
         }
       )
+
+      // Measure the last 2024 marker and end the central line exactly there
+      const timelineContainer = document.querySelector('.timeline-container')
+      const lastTimelineItem = document.querySelector('.timeline-item:last-child')
+      const lastYearMarker = lastTimelineItem?.querySelector('.year-badge')
+      const timelineLine = document.querySelector('.timeline-central-line')
+
+      if (timelineContainer && lastYearMarker && timelineLine) {
+        const containerTop = timelineContainer.getBoundingClientRect().top
+        const markerTop = lastYearMarker.getBoundingClientRect().top
+        const markerCenter = markerTop - containerTop + (lastYearMarker.offsetHeight / 2)
+        timelineLine.style.height = `${Math.max(0, markerCenter)}px`
+      }
 
       // Timeline items - staggered entrance with scrub
       gsap.utils.toArray('.timeline-item').forEach((item, index) => {
@@ -172,7 +189,7 @@ export default function Timeline() {
         yPercent: -30,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#full-timeline',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
@@ -183,20 +200,20 @@ export default function Timeline() {
         yPercent: 30,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#full-timeline',
+          trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
         },
       })
 
-    }, document.querySelector('#full-timeline'))
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="full-timeline" className="relative py-24 md:py-32 lg:py-40 paper-texture overflow-hidden">
+    <section ref={sectionRef} id="full-timeline" className="relative py-24 md:py-32 lg:py-40 pb-[20rem] md:pb-[24rem] paper-texture overflow-x-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="timeline-bg-circle-1 absolute top-20 left-10 w-72 h-72 border-2 border-antique-gold/20 rounded-full" />
@@ -223,7 +240,7 @@ export default function Timeline() {
         {/* Timeline */}
         <div className="timeline-container relative">
           {/* Central line */}
-          <div className="timeline-central-line absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-postal-burgundy via-antique-gold to-postal-burgundy origin-top" />
+          <div className="timeline-central-line absolute left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-postal-burgundy via-antique-gold to-postal-burgundy origin-top" />
 
           <div className="relative space-y-10 lg:space-y-12">
             {timelineData.map((item, index) => {
@@ -238,47 +255,32 @@ export default function Timeline() {
               return (
                 <article
                   key={`${item.year}-${item.title}`}
-                  className={`timeline-item relative ${isLeft ? 'lg:pr-[52%] lg:pl-4' : 'lg:pl-[52%] lg:pr-4'}`}
+                  className="timeline-item relative lg:grid lg:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] lg:items-start"
                 >
-                  {/* Year badge on center line */}
-                  <div className="absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-3 z-20 flex flex-col items-center">
+                  <div className="lg:col-start-2 lg:row-start-1 z-20 flex flex-col items-center lg:pt-3">
                     <div className="year-badge w-6 h-6 rounded-full border-4 border-parchment shadow-lg flex items-center justify-center" style={{ backgroundColor: colorRgba10, borderColor: colorRgba30 }} />
                     <span className="font-ibm-mono text-xs mt-1.5 whitespace-nowrap text-ink-charcoal" style={{ color }}>{item.year}</span>
                   </div>
 
-                  {/* Content card */}
-                  <div className={`lg:w-[48%] ${isLeft ? 'lg:text-right' : ''}`}>
+                  <div className={`${isLeft ? 'lg:col-start-1 lg:row-start-1 lg:pr-8' : 'lg:col-start-3 lg:row-start-1 lg:pl-8'}`}>
                     <div className="timeline-card relative p-5 lg:p-6 bg-parchment group hover:border transition-colors duration-300 rounded-xl" style={{ borderColor: colorRgba30, borderWidth: '1px' }}>
-                      {/* Era badge */}
-                      <div className="flex items-center gap-2 mb-3">
+                      <div className={`flex items-center gap-2 mb-3 ${isLeft ? 'lg:justify-end' : ''}`}>
+                        {isLeft && <span className="archival-label" style={{ color }}>{item.era}</span>}
                         <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
-                        <span className="archival-label" style={{ color }}>{item.era}</span>
+                        {!isLeft && <span className="archival-label" style={{ color }}>{item.era}</span>}
                       </div>
 
-                      {/* Title & Icon */}
-                      <div className="flex items-start gap-3 mb-2.5">
+                      <div className={`flex items-start gap-3 mb-2.5 ${isLeft ? 'lg:flex-row-reverse' : ''}`}>
                         <div className="w-10 h-10 flex-shrink-0 rounded-lg flex items-center justify-center" style={{ backgroundColor: colorRgba10, borderColor: colorRgba30, borderWidth: '1px' }}>
                           <Icon className="w-5 h-5" style={{ color }} />
                         </div>
-                        <h3 className="font-cormorant text-lg lg:text-xl font-medium text-ink-charcoal leading-tight" style={{ color: 'inherit' }}>
-                          {item.title}
-                        </h3>
+                        <h3 className={`font-cormorant text-lg lg:text-xl font-medium text-ink-charcoal leading-tight ${isLeft ? 'lg:text-right' : ''}`}>{item.title}</h3>
                       </div>
 
-                      {/* Detail */}
-                      <p className="font-inter text-sm lg:text-base text-ink-charcoal/80 leading-relaxed ml-13">{item.detail}</p>
+                      <p className={`font-inter text-sm lg:text-base text-ink-charcoal/80 leading-relaxed ${isLeft ? 'lg:text-right' : ''}`}>{item.detail}</p>
 
-                      {/* Decorative bottom line on hover */}
                       <div className="absolute bottom-0 left-6 right-6 h-[1px] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" style={{ background: `linear-gradient(to right, transparent, ${colorRgba30}, transparent)` }} />
                     </div>
-
-                    {/* Connecting line to center */}
-                    <div className="hidden lg:block absolute lg:top-8 lg:w-[50%] h-[1px] connector-line" style={{
-                      left: isLeft ? '50%' : 'auto',
-                      right: isLeft ? 'auto' : '50%',
-                      transformOrigin: isLeft ? 'right center' : 'left center',
-                      background: `linear-gradient(to right, transparent, ${getColorWithOpacity('postal-burgundy', 0.3)})`,
-                    }} />
                   </div>
                 </article>
               )
