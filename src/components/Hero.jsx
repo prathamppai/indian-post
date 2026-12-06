@@ -179,7 +179,7 @@ export default function Hero() {
 
           {/* Subtitle */}
           <p className="hero-subtitle font-inter text-lg md:text-xl lg:text-2xl text-postal-burgundy font-light leading-relaxed mb-8 max-w-3xl mx-auto">
-            <span className="reveal-line block">A JOURNEY THROUGH TIME.</span>
+            <span className="reveal-line block">                      A JOURNEY THROUGH TIME.</span>
           </p>
 
           {/* Description */}
